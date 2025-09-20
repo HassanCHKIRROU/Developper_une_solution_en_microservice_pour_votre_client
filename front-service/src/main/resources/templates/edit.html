@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <title>Modifier patient – MedApp</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+<header class="topbar">
+  <a href="/" class="btn ghost">&larr; Retour</a>
+  <h1>Modifier patient</h1>
+  <nav>
+    <form action="/logout" method="post">
+      <button class="btn ghost" type="submit">Se déconnecter</button>
+    </form>
+  </nav>
+</header>
+
+<main class="container" th:if="${form != null}">
+  <!-- Le contrôleur fournit: model.addAttribute("form", patient) et model.addAttribute("id", id) -->
+  <form th:action="@{|/patients/${id}/edit|}" method="post" class="card form" th:object="${form}">
+    <div class="field">
+      <label for="firstName">Prénom *</label>
+      <input id="firstName" name="firstName" required th:field="*{firstName}"/>
+    </div>
+
+    <div class="field">
+      <label for="lastName">Nom *</label>
+      <input id="lastName" name="lastName" required th:field="*{lastName}"/>
+    </div>
+
+    <div class="field">
+      <label for="birthDate">Naissance *</label>
+      <input id="birthDate" name="birthDate" type="date" required th:field="*{birthDate}"/>
+    </div>
+
+    <div class="field">
+      <label for="gender">Genre *</label>
+      <select id="gender" name="gender" required th:field="*{gender}">
+        <option value="">--</option>
+        <option value="F">F</option>
+        <option value="M">M</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="address">Adresse</label>
+      <input id="address" name="address" th:field="*{address}"/>
+    </div>
+
+    <div class="field">
+      <label for="phone">Téléphone</label>
+      <input id="phone" name="phone" th:field="*{phone}"/>
+    </div>
+
+    <div class="field">
+      <label for="informationsPersonnelles">Informations personnelles</label>
+      <textarea id="informationsPersonnelles" name="informationsPersonnelles" rows="4"
+                th:field="*{informationsPersonnelles}"></textarea>
+    </div>
+
+    <div class="actions">
+      <!-- Enregistrer = bleu -->
+      <button class="btn info" type="submit">Enregistrer</button>
+      <!-- Annuler = gris -->
+      <a class="btn ghost" th:href="@{|/patients/${id}|}">Annuler</a>
+    </div>
+  </form>
+</main>
+</body>
+</html>

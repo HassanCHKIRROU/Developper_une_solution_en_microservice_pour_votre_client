@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: patient-service
+          uri: http://patient-service:8081
+          predicates:
+            # couvre /api/patients ET /api/patients/**
+            - Path=/api/patients,/api/patients/**
+          filters:
+            - StripPrefix=0
+
+        - id: notes-service
+          uri: http://note-service:8082
+          predicates:
+            # couvre /api/notes ET /api/notes/**
+            - Path=/api/notes,/api/notes/**
+          filters:
+            - StripPrefix=0
+
+        - id: risk-service
+          uri: http://risk-service:8083
+          predicates:
+            # couvre /api/risk ET /api/risk/**
+            - Path=/api/risk,/api/risk/**
+          filters:
+            - StripPrefix=0
+

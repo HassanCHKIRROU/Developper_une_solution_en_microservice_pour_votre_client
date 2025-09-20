@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: risk-service
+server:
+  port: 8083
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+# URLs des microservices cibles (override possibles via variables d'env)
+clients:
+  patient:
+    base-url: ${PATIENT_SERVICE_BASE_URL:http://patient-service:8081}
+  notes:
+    base-url: ${NOTES_SERVICE_BASE_URL:http://notes-service:8082}
+
+# Dictionnaire des déclencheurs (peut être surchargé via application-local.yml si besoin)
+risk:
+  trigger-terms:
+    - "hémoglobine a1c"
+    - "hemoglobine a1c"
+    - "microalbumine"
+    - "taille"
+    - "poids"
+    - "fumeur"
+    - "fumeuse"
+    - "anormal"
+    - "cholestérol"
+    - "cholesterol"
+    - "vertiges"
+    - "rechute"
+    - "réaction"
+    - "reaction"
+    - "anticorps"

@@ -1,0 +1,65 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: medapp
+      MYSQL_USER: meduser
+      MYSQL_PASSWORD: medpass
+      MYSQL_ROOT_PASSWORD: root
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  patient-service:
+    build: ./patient-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/medapp?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: meduser
+      SPRING_DATASOURCE_PASSWORD: medpass
+    depends_on: [ mysql ]
+    ports: ["8081:8081"]
+
+  mongo:
+    image: mongo:7
+    ports: ["27017:27017"]
+    volumes:
+      - mongo-data:/data/db
+      - ./note-service/docker/mongo-init:/docker-entrypoint-initdb.d:ro
+
+  note-service:
+    build: ./note-service
+    environment:
+      SPRING_DATA_MONGODB_URI: mongodb://mongo:27017/mednotes
+    depends_on: [ mongo ]
+    ports: ["8082:8082"]
+
+  #  ajouté : risk-service
+  risk-service:
+    build: ./risk-service
+    environment:
+      # fait passer le risk-service par la Gateway, avec Basic Auth
+      GATEWAY_BASE_URL: http://api-gateway:8080
+      GATEWAY_USER: admin
+      GATEWAY_PASS: admin123
+    
+    ports: ["8083:8083"]
+
+  api-gateway:
+    build: ./api-gateway
+    # ajoute la dépendance vers risk-service (en plus de patients/notes)
+    depends_on: [ patient-service, note-service ]
+    ports: ["8080:8080"]
+
+  front-service:
+    build: ./front-service
+    environment:
+      GATEWAY_BASE_URL: http://api-gateway:8080
+      GATEWAY_USER: admin
+      GATEWAY_PASS: admin123
+    depends_on: [ api-gateway ]
+    ports: ["8085:8085"]
+
+volumes:
+  mongo-data:

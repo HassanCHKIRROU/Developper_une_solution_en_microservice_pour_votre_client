@@ -1,0 +1,8 @@
+server:
+  port: 8085
+
+# clés alignées avec RestConfig + PatientsController
+gateway:
+  base-url: ${GATEWAY_BASE_URL:http://api-gateway:8080}
+  user: ${GATEWAY_USER:admin}
+  pass: ${GATEWAY_PASS:admin123}

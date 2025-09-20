@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <title>Patients – MedApp</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+<header class="topbar">
+  <h1>MedApp</h1>
+  <nav>
+    <form action="/logout" method="post">
+      <button class="btn ghost" type="submit">Se déconnecter</button>
+    </form>
+  </nav>
+</header>
+
+<main class="container">
+  <div class="toolbar">
+    <h2>Patients</h2>
+    <!-- Créer = vert -->
+    <a class="btn success" href="/patients/new">Créer</a>
+  </div>
+
+   
+  <div th:with="patients=${page.content}">
+    <div class="grid" th:if="${patients != null}">
+      <div class="card" th:each="p : ${patients}">
+        <b th:text="|${p.lastName} ${p.firstName}|">Nom Prénom</b>
+        <div class="muted" th:text="${p.birthDate}">YYYY-MM-DD</div>
+        <!-- Voir = bouton neutre (même taille/gras que les autres via .btn) -->
+        <a class="btn" th:href="@{|/patients/${p.id}|}">Afficher</a>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

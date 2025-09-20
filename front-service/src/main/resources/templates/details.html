@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Dossier patient – MedApp</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+<header class="topbar">
+  <a href="/" class="btn ghost">&larr; Retour</a>
+  <h1>Dossier patient</h1>
+  <nav>
+    <form action="/logout" method="post">
+      <button class="btn ghost" type="submit">Se déconnecter</button>
+    </form>
+  </nav>
+</header>
+
+<main class="container" th:if="${patient != null}">
+  <!-- message flash éventuel -->
+  <div class="card muted" th:if="${msg}" th:text="${msg}"></div>
+
+  <div class="card">
+    <!-- Badge risque seulement si dispo -->
+    <span class="risk-badge" th:if="${risk != null}" th:text="${risk.level}">RISK</span>
+
+    <h3 th:text="|${patient.lastName} ${patient.firstName}|">Nom Prénom</h3>
+
+    <div class="row">
+      <b>Naissance :</b>
+      <!-- Instant affiché en ISO par défaut (évite la dépendance thymeleaf-extras) -->
+      <span th:text="${patient.birthDate}">YYYY-MM-DD</span>
+    </div>
+
+    <div class="row"><b>Genre :</b> <span th:text="${patient.gender}">M</span></div>
+
+    <div class="row">
+      <b>Adresse :</b>
+      <span th:text="${patient.address} ?: '(non renseignée)'">addr</span>
+    </div>
+
+    <div class="row">
+      <b>Téléphone :</b>
+      <span th:text="${patient.phone} ?: '(non renseigné)'">phone</span>
+    </div>
+
+    <div class="row">
+      <b>Informations personnelles :</b>
+      <span th:text="${patient.informationsPersonnelles} ?: '(non renseignées)'">(non renseignées)</span>
+    </div>
+
+    <div class="actions">
+      <a class="btn info" th:href="@{|/patients/${patient.id}/edit|}">Modifier</a>
+      <form th:action="@{|/patients/${patient.id}/delete|}" method="post" class="inline">
+        <button class="btn danger" type="submit">Supprimer</button>
+      </form>
+    </div>
+  </div>
+
+  <hr class="row" />
+
+  <!-- Titre de l'historique -->
+  <div class="row" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+    <h3 style="margin:0;">Historique des notes</h3>
+  </div>
+
+  <!-- Formulaire d’ajout de note -->
+  <form th:action="@{|/patients/${patient.id}/notes|}" method="post" class="card form" style="margin:12px 0;">
+    <div class="field">
+      <label for="noteContent">Ajouter une note</label>
+      <textarea id="noteContent" name="content" rows="6" placeholder="Observation de la séance..." required></textarea>
+    </div>
+    <div class="actions">
+      <button class="btn success" type="submit">Ajouter la note</button>
+    </div>
+  </form>
+
+  <!-- Liste des notes (lecture seule) -->
+  <div class="card" th:if="${notes != null}">
+    <div class="row muted" th:if="${#lists.isEmpty(notes)}">(Aucune note pour le moment)</div>
+
+    <div th:each="n : ${notes}" style="border-top:1px solid #222; padding-top:12px; margin-top:12px;">
+      <!-- Date brute (Instant ISO). Si tu ajoutes thymeleaf-extras-java8time, tu pourras formater avec #temporals. -->
+      <div class="muted" th:text="${n.createdAt}">date</div>
+
+      <!-- Contenu affiché tel quel (échappé) -->
+      <pre style="white-space:pre-wrap; margin:6px 0;" th:text="${n.content}">Contenu</pre>
+    </div>
+  </div>
+</main>
+
+<!-- Sécurité: si patient null, petit message -->
+<div class="container" th:if="${patient == null}">
+  <div class="card muted">Dossier introuvable.</div>
+</div>
+
+</body>
+</html>

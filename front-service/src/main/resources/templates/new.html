@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <title>Nouveau patient – MedApp</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+<header class="topbar">
+  <a href="/" class="btn ghost">&larr; Retour</a>
+  <h1>Nouveau patient</h1>
+  <nav>
+    <form action="/logout" method="post">
+      <button class="btn ghost" type="submit"><strong>Se déconnecter</strong></button>
+    </form>
+  </nav>
+</header>
+
+<main class="container">
+	<div th:if="${error}" class="alert error" th:text="${error}"></div>
+  <form action="/patients" method="post" class="card form">
+    <div class="field">
+      <label for="firstName">Prénom *</label>
+      <input id="firstName" name="firstName" required />
+    </div>
+
+    <div class="field">
+      <label for="lastName">Nom *</label>
+      <input id="lastName" name="lastName" required />
+    </div>
+
+    <div class="field">
+      <label for="birthDate">Naissance *</label>
+      <input id="birthDate" name="birthDate" type="date" required />
+    </div>
+
+    <div class="field">
+      <label for="gender">Genre *</label>
+      <select id="gender" name="gender" required>
+        <option value="">--</option>
+        <option value="F">F</option>
+        <option value="M">M</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="address">Adresse</label>
+      <input id="address" name="address" />
+    </div>
+
+    <div class="field">
+      <label for="phone">Téléphone</label>
+      <input id="phone" name="phone" />
+    </div>
+
+    <div class="field">
+      <label for="informationsPersonnelles">Informations personnelles</label>
+      <textarea id="informationsPersonnelles"
+                name="informationsPersonnelles"
+                rows="4"
+                placeholder="Notes internes, précisions médicales, allergies…"></textarea>
+    </div>
+
+    <div class="actions">
+      <!-- Ajouter = vert (même taille que les autres boutons via .btn) -->
+      <button class="btn success" type="submit"><strong>Ajouter</strong></button>
+      <!-- Annuler = gris -->
+      <a class="btn ghost" href="/"><strong>Annuler</strong></a>
+    </div>
+  </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,119 @@
+:root {
+  --bg:#0b0c10;
+  --fg:#e9ecef;
+  --muted:#9aa0a6;
+  --card:#121317;
+  --accent:#4caf50;
+  --danger:#e53935;
+  --ghost:#1d1f25;
+}
+
+/* Base */
+* { box-sizing: border-box; }
+html,body {
+  margin:0; padding:0;
+  background:var(--bg); color:var(--fg);
+  font:16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, sans-serif;
+}
+
+a { color: var(--fg); text-decoration: none; }
+
+.container { max-width: 980px; margin: 24px auto; padding: 0 16px; }
+
+.topbar {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 16px; background:#0f1116; border-bottom:1px solid #222;
+}
+.topbar h1 { margin:0; font-size:18px; }
+
+.toolbar { display:flex; align-items:center; justify-content:space-between; margin:12px 0 20px; }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap:16px; }
+
+.card {
+  background:var(--card); border:1px solid #222; border-radius:12px;
+  padding:16px; box-shadow:0 1px 2px rgba(0,0,0,0.15);
+}
+.card h3 { margin-top:0; }
+.row { margin:8px 0; }
+.muted { color:var(--muted); font-size:14px; }
+
+/* ===== Boutons unifiés (liens <a> et <button>) ===== */
+.btn {
+  font-weight:700;                /* texte en gras */
+  display:inline-block;
+  padding:0.55rem 1rem;           /* taille uniforme */
+  border-radius:8px;
+  border:1px solid #2a2d34;
+  background:#1a1c22;             /* fond par défaut (ex. bouton "Voir") */
+  color:var(--fg);                /* texte clair par défaut */
+  text-align:center; line-height:1.2;
+  min-width:7rem;                 /* largeur mini commune */
+  cursor:pointer;
+  text-decoration:none;           /* pour <a class="btn"> */
+}
+.btn:hover { background:#20232a; }
+
+/* Accessibilité clavier : bague de focus propre */
+.btn:focus-visible {
+  outline:2px solid #ffffff;
+  outline-offset:2px;
+}
+
+/* État disabled cohérent (utile pour soumissions multiples) */
+.btn:disabled,
+.btn[disabled] {
+  opacity:.6; cursor:not-allowed;
+}
+
+/* Variantes de couleur — texte blanc demandé */
+.btn.ghost  { background:#424242; border-color:#424242; color:#fff; }  /* gris : Se déconnecter / Retour */
+.btn.danger { background:#c62828; border-color:#c62828; color:#fff; }  /* rouge : Supprimer */
+.btn.success{ background:#2e7d32; border-color:#2e7d32; color:#fff; }  /* vert  : Créer / Ajouter note */
+.btn.info   { background:#1e88e5; border-color:#1e88e5; color:#fff; }  /* bleu  : Modifier / Met à jour */
+
+/* Groupes d’actions */
+.actions { display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; margin-top:16px; }
+.inline { display:inline; }
+
+/* Formulaires */
+.form .field { display:flex; flex-direction:column; gap:6px; margin-bottom:12px; }
+.form input, .form select, .form textarea {
+  background:#0e1014; color:var(--fg);
+  border:1px solid #2a2d34; border-radius:8px;
+  padding:8px 10px;
+}
+.form textarea { resize:vertical; min-height:96px; }
+
+/* Affichage du contenu des notes : garder les retours à la ligne et éviter le débordement */
+pre {
+  font-family: inherit;
+  white-space: pre-wrap;     /* conserve \n et permet le retour à la ligne */
+  word-wrap: break-word;     /* casse les mots très longs si nécessaire */
+  margin:6px 0;
+}
+
+/* Séparateur discret entre blocs */
+hr.row { border:0; border-top:1px solid #222; margin:16px 0; }
+
+/* (Optionnel) messages d’alerte si tu utilises .alert ailleurs */
+.alert { padding:12px 14px; border-radius:8px; border:1px solid #2a2d34; background:#16181d; }
+.alert.error { border-color:#c62828; }
+
+
+/* --- Badge de risque  --- */
+.card { position: relative; }  
+
+.risk-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: transparent;
+  color: #FFC107;               
+  font-weight: 700;            
+  font-size: var(--btn-font-size, 0.95rem); 
+  line-height: 1;
+  padding: 0;                   
+  border: 0;
+  box-shadow: none;
+  text-transform: none;        
+}
